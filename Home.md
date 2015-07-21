@@ -16,7 +16,7 @@ with open('.token', 'r') as f:
     url = 'https://api.telegram.org/bot{}/'.format(token)
 ```
 Getting data from the server
-* Making a get request to bot url using requests module.The url parameters are passed as a dictionary with params keyword argument.The 'getUpdates' string is part together with params of Telegram Bot API. https://core.telegram.org/bots/api 
+* Making a get request to bot url using requests module.The url parameters are passed as a dictionary with params keyword argument.The 'getUpdates' string is part together with params of Telegram Bot API. https://core.telegram.org/bots/api. Update_id param is updated with each new message. 
 
 ```python
 params = {'offset': update_id + 1, 'timeout': LONG_POLLING}
@@ -37,19 +37,18 @@ data = response.json()
    'update_id': 186452562}],
  'ok': True}
 ```
-* For, tbd.
+* Updating last response id and checking if last response is a message.
 ```python
- for update in data['result']:
             update_id = update['update_id']
             if 'message' not in update:
                 continue
 ```
 Bot functionality
-* Bot repeats received message. (Simple action, empty section)
-
+* Bot repeats received message. Simple action, empty section. Last message is direct included in the send request argument.
 
 Sending data to the server.
-* Making a get request to bot url using requests module. To send data the telegram API needs'sendMessage' string together with params arguments. Pay attention on how it is accessing dictionaries data with consecutive branches.
+* Making a get request to bot url using requests module. To send data the telegram API needs'sendMessage' string together with params arguments. Pay attention on how it is accessing dictionaries data with consecutive branches. The chat_id is unique by chat, it must be included to sendMessage request to identify the chat where bot is acting.
+
 ```python
  params = {'chat_id': update['message']['chat']['id'],
                       'text': update['message']['text']}
